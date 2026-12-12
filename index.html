@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seahorse Fitness Inc. - Waiver and Release</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #f3f4f6;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px #00000012;
+}
+
+h1, h2 {
+  text-align: center;
+}
+
+h1 { font-size: 24px; }
+h2 { font-size: 20px; margin-top: 35px; }
+
+.section-title {
+  background: #e9eef5;
+  padding: 12px;
+  font-weight: bold;
+  margin: 25px 0 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input, select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.schedule label {
+  display: inline-flex;
+  align-items: center;
+  margin: 8px 18px 8px 0;
+  font-weight: normal;
+}
+
+.schedule input {
+  width: auto;
+  margin-right: 8px;
+}
+
+.waiver {
+  font-size: 14px;
+  line-height: 1.65;
+  text-align: justify;
+}
+
+.waiver p {
+  margin-bottom: 18px;
+}
+
+.signature-box {
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  background: #fff;
+  margin-top: 8px;
+  touch-action: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 150px;
+  touch-action: none;
+}
+
+.clear-btn {
+  margin-top: 6px;
+  padding: 7px 12px;
+  background: #eee;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 30px;
+  padding: 16px;
+  background: #173d67;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.submit-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.notice {
+  display: none;
+  text-align: center;
+  padding: 30px;
+  margin-top: 20px;
+  background: #e8f5e9;
+  border-radius: 6px;
+}
+
+@media(max-width:600px) {
+  body { padding: 8px; }
+  .container { padding: 18px; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="formContainer">
+
+<h1>SEAHORSE FITNESS INC.</h1>
+<h2>WAIVER AND RELEASE OF LIABILITY</h2>
+<p style="text-align:center;">Permission Form</p>
+
+<form id="waiverForm">
+
+<div class="section-title">Student Information</div>
+
+<div class="grid">
+
+<div class="field">
+<label>First Name</label>
+<input name="studentFirstName" required>
+</div>
+
+<div class="field">
+<label>Last Name</label>
+<input name="studentLastName" required>
+</div>
+
+<div class="field">
+<label>Date of Birth (M/D/Y)</label>
+<input name="dateOfBirth" placeholder="MM/DD/YYYY">
+</div>
+
+<div class="field">
+<label>Sex</label>
+<select name="sex">
+<option value="">Select</option>
+<option value="M">M</option>
+<option value="F">F</option>
+</select>
+</div>
+
+<div class="field">
+<label>Address</label>
+<input name="address">
+</div>
+
+<div class="field">
+<label>City</label>
+<input name="city">
+</div>
+
+<div class="field">
+<label>State/Zip</label>
+<input name="stateZip">
+</div>
+
+<div class="field">
+<label>Home Phone</label>
+<input name="homePhone" type="tel">
+</div>
+
+<div class="field">
+<label>E-mail</label>
+<input name="email" type="email">
+</div>
+
+</div>
+
+<div class="section-title">Parent/Guardian Info</div>
+
+<div class="grid">
+
+<div class="field">
+<label>First Name</label>
+<input name="parentFirstName">
+</div>
+
+<div class="field">
+<label>Last Name</label>
+<input name="parentLastName">
+</div>
+
+<div class="field">
+<label>Work Phone</label>
+<input name="workPhone" type="tel">
+</div>
+
+<div class="field">
+<label>Mobile Phone</label>
+<input name="mobilePhone" type="tel">
+</div>
+
+<div class="field">
+<label>Relation to Student</label>
+<input name="relation">
+</div>
+
+</div>
+
+<div class="section-title">Selected Schedule</div>
+
+<div class="schedule">
+<label><input type="checkbox" name="schedule" value="Tuesday"> Tuesday</label>
+<label><input type="checkbox" name="schedule" value="Wednesday"> Wednesday</label>
+<label><input type="checkbox" name="schedule" value="Thursday"> Thursday</label>
+<label><input type="checkbox" name="schedule" value="Friday"> Friday</label>
+<label><input type="checkbox" name="schedule" value="Saturday"> Saturday</label>
+<label><input type="checkbox" name="schedule" value="Sunday"> Sunday</label>
+</div>
+
+<div class="section-title">Waiver and Release of Liability</div>
+
+<div class="waiver">
+
+<p>
+This Agreement waives the liability and holds harmless Seahorse
+Fitness, Inc. (hereinafter referred to as "SFI") for any use of the services,
+facilities, swimming pool and/or programs offered by SFI. This Waiver and
+Release must be signed by a parent or legal guardian. A non-parent cannot
+sign this waiver for other people’s children.
+</p>
+
+<h3 style="text-align:center;">PLEASE READ CAREFULLY</h3>
+
+<p>
+1. I (the applicant signing below) wish either for myself or my child (if applicable)
+___________________ [print name] to utilize the services, facilities, swimming pool and/or
+programs offered by SFI.
+</p>
+
+<p>
+2. I hereby agree that the use of the services, facilities, swimming pool and/or programs is at my
+child’s (if applicable) and my own risk. As a condition of my and my child’s (if applicable) use
+of such services, facilities, swimming pool and/or fitness programs, I, on behalf of myself, my
+heirs and assigns and my child (if applicable) expressly agree to forever discharge, waive and
+release SFI, its owners, management, staff, servants, agents, employees and/ or independent
+contractors and their heirs, successors and assigns for any and all claims, demands, injuries,
+damages, costs, expenses, actions, or courses of action and from all the acts of active or passive
+negligence on the part of SFI, its owners, management, staff, servants, agents, employees and/ or
+independent contractors that I or my child (if applicable) may have or acquire against SFI, its
+owners management, staff, servants, agents, employees and/ or independent contractors on
+account of bodily injury, mental injuries, and/or property damages form any mishap, accident,
+loss, damages or injuries suffered by my child (if applicable) or myself or others resulting from,
+connected with or caused by the use of SFI's swimming pool and/ or facilities whether located on
+or off SFI's premises, including, but not limited to, any injury resulting from mechanical defects
+or failure of any equipment or devices used in such services, programs, swimming pool or
+facilities. I further agree to defend, indemnify and hold harmless SFI, its owners management,
+staff, servants, agents, employees and/ or independent contractors, their heirs, successors and
+assigns from any and all claims, losses or liability arising from, connected with or caused by my
+or my child’s (if applicable) use of SFI's services, facilities, swimming pool and/or fitness
+programs, whether located on or off SFI's premises.
+</p>
+
+<p>
+3. I declare and affirm that I and my child (if applicable) am (or are) in good medical and
+physical condition and that the use of SFI's services, facilities, swimming pool, does not pose
+any danger to myself or my child’s (if applicable) health.
+</p>
+
+<p>
+4. I, the undersigned parent or legal guardian, specifically acknowledge the potential of risk and
+injury involved in the use of SFI's services, facilities, swimming pool and/or programs and do
+hereby assume said risk and authorize SFI or its representatives to obtain emergency medical
+treatment for my child during the course of any program and agree to be responsible for the costs
+of said emergency treatment. It is understood and agreed that SFI or its representatives shall be
+required to maintain medical or hospitalization insurance coverage with respect to any program
+and those who participate in it.
+</p>
+
+<p>
+5. I agree that I and my child (if applicable) will abide by the rules and regulations of SFI, which
+may be posted at the swimming pool area or issued orally and/or published in the membership
+handbook. These rules may be amended at the SFI’s discretion. I agree and that I and my child (if
+applicable) will not engage in any behavior injurious to the enjoyment of the swimming pool by
+other members or guests. I understand and agree that my child’s (if applicable) use of SFI may be
+immediately terminated if my (or their) behavior is not in accordance with the above.
+</p>
+
+<p>
+I have read and understand the foregoing, and acknowledge my consent to the terms of the
+Waiver and Release for myself and my child (if applicable) by signing this Agreement.
+</p>
+
+</div>
+
+<div class="section-title">Applicant Information and Signature</div>
+
+<div class="field">
+<label>Applicant's Printed Name</label>
+<input name="applicantPrintedName" required>
+</div>
+
+<div class="field" style="margin-top:18px;">
+<label>Applicant Signature</label>
+<div class="signature-box">
+<canvas id="applicantSignature"></canvas>
+</div>
+<button type="button" class="clear-btn" onclick="clearSignature('applicantSignature')">Clear Signature</button>
+</div>
+
+<div class="grid" style="margin-top:15px;">
+<div class="field">
+<label>Date</label>
+<input name="applicantDate" type="date" required>
+</div>
+<div class="field">
+<label>Child’s Printed Name</label>
+<input name="childPrintedName">
+</div>
+</div>
+
+<div class="field" style="margin-top:18px;">
+<label>Parent and Guardian Signature</label>
+<div class="signature-box">
+<canvas id="guardianSignature"></canvas>
+</div>
+<button type="button" class="clear-btn" onclick="clearSignature('guardianSignature')">Clear Signature</button>
+</div>
+
+<div class="field" style="margin-top:18px;">
+<label>Date</label>
+<input name="guardianDate" type="date">
+</div>
+
+<div class="section-title">Contact and Emergency Information</div>
+
+<div class="grid">
+
+<div class="field">
+<label>Daytime Telephone Number</label>
+<input name="daytimePhone" type="tel">
+</div>
+
+<div class="field">
+<label>Evening Telephone Number</label>
+<input name="eveningPhone" type="tel">
+</div>
+
+<div class="field">
+<label>Cell Phone Number</label>
+<input name="cellPhone" type="tel">
+</div>
+
+<div class="field">
+<label>Alternate Telephone Number</label>
+<input name="alternatePhone" type="tel">
+</div>
+
+<div class="field">
+<label>Emergency Contract Person</label>
+<input name="emergencyContact">
+</div>
+
+<div class="field">
+<label>Telephone</label>
+<input name="emergencyTelephone" type="tel">
+</div>
+
+<div class="field">
+<label>Relationship</label>
+<input name="emergencyRelationship">
+</div>
+
+</div>
+
+<button class="submit-btn" id="submitButton" type="submit">
+Submit Waiver
+</button>
+
+</form>
+</div>
+
+<div class="container notice" id="successMessage">
+<h2>Submission Complete</h2>
+<p>Your waiver has been submitted.</p>
+<p>This window will close automatically.</p>
+</div>
+
+<script>
+const signatureCanvases = [
+  "applicantSignature",
+  "guardianSignature"
+];
+
+function setupSignature(id) {
+  const canvas = document.getElementById(id);
+  const ctx = canvas.getContext("2d");
+  let drawing = false;
+
+  function resize() {
+    const old = canvas.toDataURL();
+    const rect = canvas.getBoundingClientRect();
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = rect.width * ratio;
+    canvas.height = 150 * ratio;
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.lineWidth = 2;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#111";
+
+    const image = new Image();
+    image.onload = () => ctx.drawImage(image, 0, 0, rect.width, 150);
+    if (old) image.src = old;
+  }
+
+  resize();
+
+  function position(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top
+    };
+  }
+
+  canvas.addEventListener("pointerdown", e => {
+    drawing = true;
+    canvas.setPointerCapture(e.pointerId);
+    const p = position(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+  });
+
+  canvas.addEventListener("pointermove", e => {
+    if (!drawing) return;
+    const p = position(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  });
+
+  canvas.addEventListener("pointerup", () => drawing = false);
+  canvas.addEventListener("pointercancel", () => drawing = false);
+}
+
+function clearSignature(id) {
+  const canvas = document.getElementById(id);
+  canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+}
+
+signatureCanvases.forEach(setupSignature);
+
+document.getElementById("waiverForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const button = document.getElementById("submitButton");
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  const form = new FormData(this);
+  const data = {};
+
+  for (const [key, value] of form.entries()) {
+    if (key === "schedule") {
+      data.schedule = data.schedule || [];
+      data.schedule.push(value);
+    } else {
+      data[key] = value;
+    }
+  }
+
+  data.applicantSignature =
+    document.getElementById("applicantSignature").toDataURL("image/png");
+
+  data.guardianSignature =
+    document.getElementById("guardianSignature").toDataURL("image/png");
+
+  try {
+    // Replace this URL with your deployed Google Apps Script Web App URL.
+    const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(data)
+    });
+
+    document.getElementById("formContainer").style.display = "none";
+    document.getElementById("successMessage").style.display = "block";
+
+    setTimeout(() => {
+      window.close();
+      window.parent.postMessage("WAIVER_SUBMISSION_COMPLETE", "*");
+    }, 1800);
+
+  } catch (error) {
+    alert("Unable to submit. Please try again.");
+    button.disabled = false;
+    button.textContent = "Submit Waiver";
+  }
+});
+</script>
+
+</body>
+</html>
