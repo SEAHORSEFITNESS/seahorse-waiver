@@ -10,13 +10,21 @@
 h1{text-align:center;font-size:24px;margin:0 0 8px}h2{font-size:19px;border-bottom:1px solid #ddd;padding-bottom:7px;margin-top:28px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}input{width:100%;padding:10px;border:1px solid #bbb;border-radius:5px;font:inherit;background:#fff}
+.req{color:#c92a2a;margin-left:2px}
 .field{min-width:0}
+.section-divider{border:0;border-top:1px solid #e2e4e8;margin:22px 0 18px}
 .waiver{border:1px solid #ddd;border-radius:6px;padding:18px;background:#fff;font-size:14px;white-space:normal}
 .waiver p{margin:10px 0}.signature-box{border:1px solid #bbb;border-radius:5px;background:#fff}
 canvas{display:block;width:100%;height:150px;touch-action:none}.sig-actions{display:flex;justify-content:flex-end;margin:5px 0 12px}
 button{border:0;border-radius:5px;padding:11px 18px;cursor:pointer;font-size:15px}.clear{background:#e8e8e8}.submit{background:#111;color:#fff;width:100%;font-weight:700;margin-top:22px}
 .status{margin-top:15px;padding:12px;border-radius:5px;display:none}.status.ok{display:block;background:#eef7ee;color:#185b24}.status.err{display:block;background:#fff0f0;color:#8b1717}
 .inline-input{width:220px;max-width:100%;padding:4px 8px;border:none;border-bottom:1px solid #171717;border-radius:0;display:inline-block;margin:0 4px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9999}
+.modal-backdrop.show{display:flex}
+.modal-card{background:#fff;border-radius:10px;max-width:400px;width:100%;padding:24px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,0.2)}
+.modal-icon{width:44px;height:44px;border-radius:50%;background:#eef7ee;color:#185b24;font-size:24px;line-height:44px;margin:0 auto 12px;font-weight:700}
+.modal-title{font-size:18px;font-weight:700;margin:0 0 8px}
+.modal-desc{font-size:14px;color:#444;margin:0}
 @media(max-width:650px){.container{margin:0;padding:18px;border-radius:0}.grid{grid-template-columns:1fr}h1{font-size:21px}}
 </style>
 </head>
@@ -30,7 +38,7 @@ button{border:0;border-radius:5px;padding:11px 18px;cursor:pointer;font-size:15p
 <div class="waiver">
 <p>This Agreement waives the liability and holds harmless Seahorse Fitness, Inc. (hereinafter referred to as "SFI") for any use of the services, facilities, swimming pool and/or programs offered by SFI.</p>
 
-<p>1. I (the applicant signing below) wish <input type="text" id="inlinePrintName" name="inlinePrintName" class="inline-input" placeholder="[print name]"> [print name] to utilize the services, facilities, swimming pool and/or programs offered by SFI.</p>
+<p>1. I (the applicant signing below) wish <input type="text" id="inlinePrintName" name="inlinePrintName" class="inline-input" placeholder="PRINT NAME" required> to utilize the services, facilities, swimming pool and/or programs offered by SFI.</p>
 
 <p>2. I hereby agree that the use of the services, facilities, swimming pool and/or programs is at my own risk. As a condition of my use of such services, facilities, swimming pool and/or fitness programs, I, on behalf of myself expressly agree to forever discharge, waive and release SFI, its owners, management, staff, servants, agents, employees and/or independent contractors and their heirs, successors and assigns for any and all claims, demands, injuries, damages, costs, expenses, actions, or courses of action and from all the acts of active or passive negligence on the part of SFI, its owners, management, staff, servants, agents, employees and/or independent contractors that I may have or acquire against SFI, its owners management, staff, servants, agents, employees and/ or independent contractors on account of bodily injury, mental injuries, and/or property damages from any mishap, accident, loss, damages or injuries suffered by myself or others resulting from, connected with or caused by the use of SFI's swimming pool and/ or facilities whether located on or off SFI's premises, including, but not limited to, any injury resulting from mechanical defects or failure of any equipment or devices used in such services, programs, swimming pool or facilities. I further agree to defend, indemnify and hold harmless SFI, its owners management, staff, servants, agents, employees and/ or independent contractors, their heirs, successors and assigns from any and all claims, losses or liability arising from, connected with or caused by my use of SFI's services, facilities, swimming pool and/or fitness programs, whether located on or off SFI's premises.</p>
 
@@ -45,21 +53,26 @@ button{border:0;border-radius:5px;padding:11px 18px;cursor:pointer;font-size:15p
 
 <h2>Applicant Signature &amp; Contact Information</h2>
 <div class="grid">
-<div class="field"><label for="applicantPrinted">Applicant's Printed Name:</label><input id="applicantPrinted" name="applicantPrinted" required></div>
-<div class="field"><label for="date">Date:</label><input id="date" name="date" type="date" required></div>
+<div class="field"><label for="applicantPrinted">Applicant's Printed Name:<span class="req">*</span></label><input id="applicantPrinted" name="applicantPrinted" required></div>
+<div class="field"><label for="date">Date:<span class="req">*</span></label><input id="date" name="date" type="date" required></div>
 </div>
 
-<div class="field" style="margin-top:14px">
-<label>Applicant Signature:</label>
+<div class="field" style="margin-top:14px" id="signatureSection">
+<label>Applicant Signature:<span class="req">*</span></label>
 <div class="signature-box"><canvas id="applicantSig"></canvas></div>
 <div class="sig-actions"><button type="button" class="clear" data-clear="applicantSig">Clear</button></div>
 </div>
 
 <div class="grid">
-<div class="field"><label for="telephoneNumber">Telephone Number:</label><input id="telephoneNumber" name="telephoneNumber" type="tel"></div>
+<div class="field"><label for="telephoneNumber">Telephone Number:<span class="req">*</span></label><input id="telephoneNumber" name="telephoneNumber" type="tel" required></div>
 <div class="field"><label for="cellPhoneNumber">Cell Phone Number:</label><input id="cellPhoneNumber" name="cellPhoneNumber" type="tel"></div>
-<div class="field"><label for="emergencyPerson">Emergency Contract Person:</label><input id="emergencyPerson" name="emergencyPerson"></div>
-<div class="field"><label for="emergencyPhone">Telephone:</label><input id="emergencyPhone" name="emergencyPhone" type="tel"></div>
+</div>
+
+<hr class="section-divider">
+
+<div class="grid">
+<div class="field"><label for="emergencyPerson">Emergency Contract Person:<span class="req">*</span></label><input id="emergencyPerson" name="emergencyPerson" required></div>
+<div class="field"><label for="emergencyPhone">Telephone:<span class="req">*</span></label><input id="emergencyPhone" name="emergencyPhone" type="tel" required></div>
 <div class="field"><label for="relationship">Relationship:</label><input id="relationship" name="relationship"></div>
 </div>
 
@@ -69,625 +82,18 @@ button{border:0;border-radius:5px;padding:11px 18px;cursor:pointer;font-size:15p
 <iframe name="submitFrame" id="submitFrame" style="display:none"></iframe>
 </div>
 
-<script>
-/* Replace this with the deployed URL of your separate Waiver Google Apps Script web app. */
-const SCRIPT_URL = "PASTE_YOUR_WAIVER_APPS_SCRIPT_URL_HERE";
-
-// 自動同步第1條中的 [print name] 與下方的 Applicant's Printed Name，方便填寫
-const inlineNameInput = document.getElementById("inlinePrintName");
-const printedNameInput = document.getElementById("applicantPrinted");
-inlineNameInput.addEventListener("input", () => { printedNameInput.value = inlineNameInput.value; });
-printedNameInput.addEventListener("input", () => { inlineNameInput.value = printedNameInput.value; });
-
-function setupSignature(id){
-  const canvas=document.getElementById(id),ctx=canvas.getContext("2d");
-  let drawing=false,hasInk=false;
-  function resize(){
-    const ratio=window.devicePixelRatio||1,rect=canvas.getBoundingClientRect();
-    const old=hasInk?canvas.toDataURL():null;
-    canvas.width=Math.max(1,Math.round(rect.width*ratio));
-    canvas.height=Math.max(1,Math.round(150*ratio));
-    ctx.setTransform(ratio,0,0,ratio,0,0);
-    ctx.lineWidth=2;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#111";
-    if(old){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,rect.width,150);img.src=old;}
-  }
-  function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
-  canvas.addEventListener("pointerdown",e=>{drawing=true;hasInk=true;canvas.setPointerCapture(e.pointerId);const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
-  canvas.addEventListener("pointermove",e=>{if(!drawing)return;const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();});
-  ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>canvas.addEventListener(ev,()=>drawing=false));
-  document.querySelector('[data-clear="'+id+'"]').addEventListener("click",()=>{ctx.clearRect(0,0,canvas.width,canvas.height);hasInk=false;});
-  resize();window.addEventListener("resize",resize);
-  return ()=>hasInk?canvas.toDataURL("image/png"):"";
-}
-const getApplicantSignature=setupSignature("applicantSig");
-
-document.getElementById("waiverForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  const status=document.getElementById("status");
-  if(SCRIPT_URL.includes("PASTE_YOUR_WAIVER")){
-    status.className="status err";status.textContent="Setup required: add your deployed Waiver Apps Script URL to index.html before submitting.";return;
-  }
-  const sigData = getApplicantSignature();
-  if(!sigData){
-    status.className="status err";status.textContent="Please provide your signature before submitting.";return;
-  }
-  const data={};
-  new FormData(this).forEach((v,k)=>{data[k]=v;});
-  data.applicantSignature=sigData;
-  data.submittedAt=new Date().toISOString();
-  const payload=JSON.stringify(data);
-  const postForm=document.createElement("form");
-  postForm.method="POST";postForm.action=SCRIPT_URL;postForm.target="submitFrame";
-  const input=document.createElement("input");input.type="hidden";input.name="payload";input.value=payload;
-  postForm.appendChild(input);document.body.appendChild(postForm);
-  document.getElementById("submitBtn").disabled=true;
-  status.className="status ok";
-  status.textContent="Your waiver submission request has been sent. Please wait for the office to confirm that your PDF has been received.";
-  postForm.submit();
-  setTimeout(()=>{postForm.remove();document.getElementById("submitBtn").disabled=false;},5000);
-});
-</script>
-</body>
-</html>
-(註：PDF 原文中的 Emergency Contract Person: 已按您的要求保留原字樣；此外，代碼中加入了第 1 條橫線 [print name] 與下方 Applicant's Printed Name 自動雙向同步填寫的小功能，方便申請人無需重複輸入姓名。如果您需要將這份 HTML 直接匯出為檔案，也可以隨時告訴我。)
-
-完整文件給我下載
-
-您的 HTML 完整檔案已準備好，請點擊下方檔案下載：
-
-HTML icon
-index
- HTML 
-下載後，請用記事本或編輯器打開 index.html，將檔案最下方的 PASTE_YOUR_WAIVER_APPS_SCRIPT_URL_HERE 替換為您的 Google Apps Script 部署網址即可使用。   
-index (2).html
-
-這個是我的google script 文件 但是html頁面註冊后保存到google drive 的文件很奇怪，排版不對，你能幫我查看并修改嗎
-
-Google Apps Script 產出的 PDF 排版與內容錯亂，主要原因是這份腳本仍沿用舊版表單的欄位與條款，與目前成人版表單及 PDF 內容不一致：   
-Seahorse & Freediving (adult only) Waiver_Release.pdf
-+ 2
-
-檔名與欄位名稱不符：舊腳本讀取 payload.firstName 與 payload.lastName，但新版成人表單改為 applicantPrinted（及 inlinePrintName），導致檔名與欄位空白。   
-index.html
-+ 1
-
-條款與簽名欄位過時：PDF 內容仍包含舊的 Permission Form、my child (if applicable) 條款，以及父母/監護人簽名與多組電話欄位，而非成人版 PDF 的 5 點條款與 8 項填寫/簽名欄位。   
-Seahorse & Freediving (adult only) Waiver_Release.pdf
-+ 2
-
-PDF 轉檔排版相容性：Apps Script 的 getAs(MimeType.PDF) 對部分現代 CSS 支援有限，改用簡潔的表格與區塊樣式，並讓第 1 條的 [print name] 自動帶入申請人姓名，可避免排版跑版或留白。   
-Code (1).gs
-
-以下是已完全對應成人版 PDF 與新版 HTML 表單的完整 Google Apps Script：   
-Seahorse & Freediving (adult only) Waiver_Release.pdf
-+ 1
-
-JavaScript
-const DRIVE_FOLDER_ID = "1rjiadj3HFFRArfmPR8VDWfWQJ2nFz0XQ";
-
-function doPost(e) {
-  try {
-    const payload = JSON.parse((e && e.parameter && e.parameter.payload) || "{}");
-    const applicantName = (payload.applicantPrinted || payload.inlinePrintName || "Applicant").trim();
-    const safeApplicant = safeName(applicantName || "Applicant");
-    const datePart = safeName(payload.date || "");
-    const fileName = (safeApplicant + (datePart ? "_" + datePart : "") + "_Adult_Waiver.pdf")
-      .replace(/^_+|_+$/g, "");
-
-    const html = buildPdfHtml_(payload);
-    const pdfBlob = Utilities.newBlob(html, "text/html", "waiver.html")
-      .getAs(MimeType.PDF)
-      .setName(fileName);
-
-    const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
-    folder.createFile(pdfBlob);
-
-    return HtmlService.createHtmlOutput(
-      "<!doctype html><html><body>Received<script>try{parent.postMessage({type:'WAIVER_SAVED',fileName:" +
-      JSON.stringify(fileName) + "},'*');}catch(e){}</script></body></html>"
-    );
-  } catch (err) {
-    return HtmlService.createHtmlOutput("Waiver submission failed: " + escapeHtml_(String(err)));
-  }
-}
-
-function buildPdfHtml_(d) {
-  const printedName = d.applicantPrinted || d.inlinePrintName || "";
-  const clause1Name = printedName
-    ? "<u><b>" + escapeHtml_(printedName) + "</b></u> [print name]"
-    : "___________________ [print name]";
-
-  const sigHtml = d.applicantSignature
-    ? "<img class='sig' src='" + d.applicantSignature + "' alt='Applicant Signature'>"
-    : "<p class='muted'>Not provided</p>";
-
-  return `<!doctype html>
-<html>
-<head>
-<meta charset="utf-8">
-<style>
-  body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: #111;
-    font-size: 10pt;
-    line-height: 1.45;
-    margin: 20px;
-  }
-  h1 {
-    text-align: center;
-    font-size: 16pt;
-    margin: 0 0 4px 0;
-  }
-  .subtitle {
-    text-align: center;
-    font-size: 11pt;
-    font-weight: bold;
-    margin: 0 0 16px 0;
-  }
-  h2 {
-    font-size: 12pt;
-    border-bottom: 1px solid #666;
-    padding-bottom: 4px;
-    margin: 16px 0 10px 0;
-  }
-  .legal p {
-    margin: 0 0 8px 0;
-    text-align: justify;
-  }
-  table.info {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 8px;
-  }
-  table.info th, table.info td {
-    border: 1px solid #999;
-    padding: 6px 8px;
-    text-align: left;
-    vertical-align: middle;
-    font-size: 10pt;
-  }
-  table.info th {
-    width: 34%;
-    background-color: #f3f4f6;
-    font-weight: bold;
-  }
-  .sig-box {
-    border: 1px solid #999;
-    padding: 8px;
-    background-color: #fff;
-    margin: 6px 0 12px 0;
-  }
-  .sig {
-    display: block;
-    max-width: 320px;
-    max-height: 90px;
-    width: auto;
-    height: auto;
-  }
-  .muted {
-    color: #666;
-    margin: 4px 0;
-  }
-  .footer-meta {
-    margin-top: 14px;
-    font-size: 8.5pt;
-    color: #555;
-  }
-</style>
-</head>
-<body>
-  <h1>SEAHORSE SWIM CLUB / MOLCHANOVS</h1>
-  <p class="subtitle">WAIVER AND RELEASE OF LIABILITY (ADULT ONLY)</p>
-
-  <h2>WAIVER AND RELEASE OF LIABILITY</h2>
-  <div class="legal">
-    <p>This Agreement waives the liability and holds harmless Seahorse Fitness, Inc. (hereinafter referred to as "SFI") for any use of the services, facilities, swimming pool and/or programs offered by SFI.</p>
-
-    <p>1. I (the applicant signing below) wish ${clause1Name} to utilize the services, facilities, swimming pool and/or programs offered by SFI.</p>
-
-    <p>2. I hereby agree that the use of the services, facilities, swimming pool and/or programs is at my own risk. As a condition of my use of such services, facilities, swimming pool and/or fitness programs, I, on behalf of myself expressly agree to forever discharge, waive and release SFI, its owners, management, staff, servants, agents, employees and/or independent contractors and their heirs, successors and assigns for any and all claims, demands, injuries, damages, costs, expenses, actions, or courses of action and from all the acts of active or passive negligence on the part of SFI, its owners, management, staff, servants, agents, employees and/or independent contractors that I may have or acquire against SFI, its owners management, staff, servants, agents, employees and/ or independent contractors on account of bodily injury, mental injuries, and/or property damages from any mishap, accident, loss, damages or injuries suffered by myself or others resulting from, connected with or caused by the use of SFI's swimming pool and/ or facilities whether located on or off SFI's premises, including, but not limited to, any injury resulting from mechanical defects or failure of any equipment or devices used in such services, programs, swimming pool or facilities. I further agree to defend, indemnify and hold harmless SFI, its owners management, staff, servants, agents, employees and/ or independent contractors, their heirs, successors and assigns from any and all claims, losses or liability arising from, connected with or caused by my use of SFI's services, facilities, swimming pool and/or fitness programs, whether located on or off SFI's premises.</p>
-
-    <p>3. I declare and affirm that I am (or are) in good medical and physical condition and that the use of SFI's services, facilities, swimming pool, does not pose any danger to myself or my health.</p>
-
-    <p>4. I, specifically acknowledge the potential of risk and injury involved in the use of SFI's services, facilities, swimming pool and/or programs and do hereby assume said risk and authorize SFI or its representatives to obtain emergency medical treatment for me during the course of any program and agree to be responsible for the costs of said emergency treatment. It is understood and agreed that SFI or its representatives shall be required to maintain medical or hospitalization insurance coverage with respect to any program and those who participate in it.</p>
-
-    <p>5. I agree that I will abide by the rules and regulations of SFI, which may be posted at the swimming pool area or issued orally and/or published in the membership handbook. These rules may be amended at the SFI's discretion. I agree that I will not engage in any behavior injurious to the enjoyment of the swimming pool by other members or guests. I understand and agree that my use of SFI may be immediately terminated if my behavior is not in accordance with the above.</p>
-
-    <p>I have read and understand the foregoing, and acknowledge my consent to the terms of the Waiver and Release for myself by signing this Agreement.</p>
+<div id="successModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-icon">&#10003;</div>
+    <p id="modalTitle" class="modal-title">Waiver Submitted</p>
+    <p class="modal-desc">Your waiver has been sent successfully. This window will close automatically.</p>
   </div>
-
-  <h2>Applicant Signature &amp; Contact Information</h2>
-  <table class="info">
-    <tr>
-      <th>Applicant's Printed Name:</th>
-      <td>${escapeHtml_(printedName)}</td>
-    </tr>
-    <tr>
-      <th>Date:</th>
-      <td>${escapeHtml_(d.date || "")}</td>
-    </tr>
-    <tr>
-      <th>Applicant Signature:</th>
-      <td><div class="sig-box">${sigHtml}</div></td>
-    </tr>
-    <tr>
-      <th>Telephone Number:</th>
-      <td>${escapeHtml_(d.telephoneNumber || "")}</td>
-    </tr>
-    <tr>
-      <th>Cell Phone Number:</th>
-      <td>${escapeHtml_(d.cellPhoneNumber || "")}</td>
-    </tr>
-    <tr>
-      <th>Emergency Contract Person:</th>
-      <td>${escapeHtml_(d.emergencyPerson || "")}</td>
-    </tr>
-    <tr>
-      <th>Telephone:</th>
-      <td>${escapeHtml_(d.emergencyPhone || "")}</td>
-    </tr>
-    <tr>
-      <th>Relationship:</th>
-      <td>${escapeHtml_(d.relationship || "")}</td>
-    </tr>
-  </table>
-
-  <p class="footer-meta">Submitted At: ${escapeHtml_(d.submittedAt || "")}</p>
-</body>
-</html>`;
-}
-
-function safeName(value) {
-  return String(value)
-    .replace(/[\\/:*?"<>|#%{}~&]/g, "")
-    .trim()
-    .replace(/\s+/g, "_")
-    .substring(0, 60);
-}
-
-function escapeHtml_(value) {
-  return String(value == null ? "" : value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-更新後請記得重新部署：
-在 Google Apps Script 編輯器貼上上述程式碼並儲存。   
-Code (1).gs
-
-點擊右上角 Deploy（部署） > Manage deployments（管理部署作業），選擇現有部署並點擊 Edit（編輯），將版本改為 New version（新版本） 後點擊 Deploy（若網址未變動，index.html 的 SCRIPT_URL 可直接沿用）。   
-index.html
-+ 1
-
-需要我幫您把簽名與欄位併排成更接近原 PDF 的排版嗎？
-
-Yes
-這個是保存的文件 上面還是有Student and Parent/Guardian Information 然後(if applicable) ___________________ [print
-
-name] to沒有填寫名字 請幫我重新檢查并修改
-
-從上傳的 Student__Waiver (1).pdf 可以看到，Google Drive 產出的仍是舊版內容（包含 Student and Parent/Guardian Information、(if applicable) 條款、未帶入姓名的 [print name]，以及 JASON1111111 等測試值）。這通常代表 Google Apps Script 專案內有多個 .gs 檔案或尚未建立新的 Deployment 版本，導致前端送出的資料仍被舊版程式碼處理。   
-Student__Waiver (1).pdf
-+ 2
-
-以下為您提供可直接替換的完整版 Google Apps Script，並附上檢查與部署步驟：
-
-完整修改版 Google Apps Script（對應成人版 PDF 與最新 index.html）
-JavaScript
-const DRIVE_FOLDER_ID = "1rjiadj3HFFRArfmPR8VDWfWQJ2nFz0XQ";
-
-function doPost(e) {
-  try {
-    const rawPayload = (e && e.parameter && e.parameter.payload) || "{}";
-    const d = JSON.parse(rawPayload);
-
-    const applicantName = String(d.applicantPrinted || d.inlinePrintName || "Applicant").trim();
-    const dateVal = String(d.date || "").trim();
-    const safeApplicant = safeName_(applicantName || "Applicant");
-    const safeDate = safeName_(dateVal);
-    const fileName = (safeApplicant + (safeDate ? "_" + safeDate : "") + "_Adult_Waiver.pdf")
-      .replace(/^_+|_+$/g, "");
-
-    const html = buildAdultWaiverPdfHtml_(d, applicantName);
-    const pdfBlob = Utilities.newBlob(html, "text/html", "waiver.html")
-      .getAs(MimeType.PDF)
-      .setName(fileName);
-
-    const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
-    folder.createFile(pdfBlob);
-
-    return HtmlService.createHtmlOutput(
-      "<!doctype html><html><body>Received<script>try{parent.postMessage({type:'WAIVER_SAVED',fileName:" +
-      JSON.stringify(fileName) + "},'*');}catch(e){}</script></body></html>"
-    );
-  } catch (err) {
-    return HtmlService.createHtmlOutput("Waiver submission failed: " + escapeHtml_(String(err)));
-  }
-}
-
-function buildAdultWaiverPdfHtml_(d, applicantName) {
-  const nameDisplay = applicantName
-    ? "<u><b>" + escapeHtml_(applicantName) + "</b></u> [print name]"
-    : "___________________ [print name]";
-
-  const sigHtml = d.applicantSignature
-    ? "<img class='sig' src='" + d.applicantSignature + "' alt='Applicant Signature'>"
-    : "<p class='muted'>Not provided</p>";
-
-  return `<!doctype html>
-<html>
-<head>
-<meta charset="utf-8">
-<style>
-  body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: #111;
-    font-size: 10pt;
-    line-height: 1.45;
-    margin: 22px;
-  }
-  h1 {
-    text-align: center;
-    font-size: 16pt;
-    margin: 0 0 4px 0;
-  }
-  .subtitle {
-    text-align: center;
-    font-size: 11pt;
-    font-weight: bold;
-    margin: 0 0 16px 0;
-  }
-  h2 {
-    font-size: 12pt;
-    border-bottom: 1px solid #666;
-    padding-bottom: 4px;
-    margin: 16px 0 10px 0;
-  }
-  .legal p {
-    margin: 0 0 8px 0;
-    text-align: justify;
-  }
-  table.info {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 8px;
-  }
-  table.info th, table.info td {
-    border: 1px solid #999;
-    padding: 6px 8px;
-    text-align: left;
-    vertical-align: middle;
-    font-size: 10pt;
-  }
-  table.info th {
-    width: 34%;
-    background-color: #f3f4f6;
-    font-weight: bold;
-  }
-  .sig-box {
-    border: 1px solid #999;
-    padding: 8px;
-    background-color: #fff;
-    margin: 4px 0;
-  }
-  .sig {
-    display: block;
-    max-width: 320px;
-    max-height: 90px;
-    width: auto;
-    height: auto;
-  }
-  .muted {
-    color: #666;
-    margin: 0;
-  }
-  .footer-meta {
-    margin-top: 14px;
-    font-size: 8.5pt;
-    color: #555;
-  }
-</style>
-</head>
-<body>
-  <h1>SEAHORSE SWIM CLUB / MOLCHANOVS</h1>
-  <p class="subtitle">WAIVER AND RELEASE OF LIABILITY (ADULT ONLY)</p>
-
-  <h2>WAIVER AND RELEASE OF LIABILITY</h2>
-  <div class="legal">
-    <p>This Agreement waives the liability and holds harmless Seahorse Fitness, Inc. (hereinafter referred to as "SFI") for any use of the services, facilities, swimming pool and/or programs offered by SFI.</p>
-
-    <p>1. I (the applicant signing below) wish ${nameDisplay} to utilize the services, facilities, swimming pool and/or programs offered by SFI.</p>
-
-    <p>2. I hereby agree that the use of the services, facilities, swimming pool and/or programs is at my own risk. As a condition of my use of such services, facilities, swimming pool and/or fitness programs, I, on behalf of myself expressly agree to forever discharge, waive and release SFI, its owners, management, staff, servants, agents, employees and/or independent contractors and their heirs, successors and assigns for any and all claims, demands, injuries, damages, costs, expenses, actions, or courses of action and from all the acts of active or passive negligence on the part of SFI, its owners, management, staff, servants, agents, employees and/ or independent contractors that I may have or acquire against SFI, its owners management, staff, servants, agents, employees and/ or independent contractors on account of bodily injury, mental injuries, and/or property damages from any mishap, accident, loss, damages or injuries suffered by myself or others resulting from, connected with or caused by the use of SFI's swimming pool and/ or facilities whether located on or off SFI's premises, including, but not limited to, any injury resulting from mechanical defects or failure of any equipment or devices used in such services, programs, swimming pool or facilities. I further agree to defend, indemnify and hold harmless SFI, its owners management, staff, servants, agents, employees and/ or independent contractors, their heirs, successors and assigns from any and all claims, losses or liability arising from, connected with or caused by my use of SFI's services, facilities, swimming pool and/or fitness programs, whether located on or off SFI's premises.</p>
-
-    <p>3. I declare and affirm that I am (or are) in good medical and physical condition and that the use of SFI's services, facilities, swimming pool, does not pose any danger to myself or my health.</p>
-
-    <p>4. I, specifically acknowledge the potential of risk and injury involved in the use of SFI's services, facilities, swimming pool and/or programs and do hereby assume said risk and authorize SFI or its representatives to obtain emergency medical treatment for me during the course of any program and agree to be responsible for the costs of said emergency treatment. It is understood and agreed that SFI or its representatives shall be required to maintain medical or hospitalization insurance coverage with respect to any program and those who participate in it.</p>
-
-    <p>5. I agree that I will abide by the rules and regulations of SFI, which may be posted at the swimming pool area or issued orally and/or published in the membership handbook. These rules may be amended at the SFI's discretion. I agree that I will not engage in any behavior injurious to the enjoyment of the swimming pool by other members or guests. I understand and agree that my use of SFI may be immediately terminated if my behavior is not in accordance with the above.</p>
-
-    <p>I have read and understand the foregoing, and acknowledge my consent to the terms of the Waiver and Release for myself by signing this Agreement.</p>
-  </div>
-
-  <h2>Applicant Signature &amp; Contact Information</h2>
-  <table class="info">
-    <tr>
-      <th>Applicant's Printed Name:</th>
-      <td>${escapeHtml_(applicantName)}</td>
-    </tr>
-    <tr>
-      <th>Date:</th>
-      <td>${escapeHtml_(d.date || "")}</td>
-    </tr>
-    <tr>
-      <th>Applicant Signature:</th>
-      <td><div class="sig-box">${sigHtml}</div></td>
-    </tr>
-    <tr>
-      <th>Telephone Number:</th>
-      <td>${escapeHtml_(d.telephoneNumber || "")}</td>
-    </tr>
-    <tr>
-      <th>Cell Phone Number:</th>
-      <td>${escapeHtml_(d.cellPhoneNumber || "")}</td>
-    </tr>
-    <tr>
-      <th>Emergency Contract Person:</th>
-      <td>${escapeHtml_(d.emergencyPerson || "")}</td>
-    </tr>
-    <tr>
-      <th>Telephone:</th>
-      <td>${escapeHtml_(d.emergencyPhone || "")}</td>
-    </tr>
-    <tr>
-      <th>Relationship:</th>
-      <td>${escapeHtml_(d.relationship || "")}</td>
-    </tr>
-  </table>
-
-  <p class="footer-meta">Submitted At: ${escapeHtml_(d.submittedAt || "")}</p>
-</body>
-</html>`;
-}
-
-function safeName_(value) {
-  return String(value)
-    .replace(/[\\/:*?"<>|#%{}~&]/g, "")
-    .trim()
-    .replace(/\s+/g, "_")
-    .substring(0, 60);
-}
-
-function escapeHtml_(value) {
-  return String(value == null ? "" : value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-排查與生效步驟
-1
-檢查專案內是否有重複的 .gs 檔案
-2 min
-在 Google Apps Script 左側檔案列表查看是否還有其他包含 doPost 或 buildPdfHtml_ 的檔案。若有多餘舊檔案，請將其刪除或註解，避免被優先執行。
-Verification: 專案中僅保留一份包含 doPost 的有效腳本，且第 1 條不再包含 (if applicable) 與空白底線。
-
-2
-貼上新程式碼並建立 New version 部署
-3 min
-將上方完整程式碼貼入後按 Ctrl/Cmd + S 儲存，接著點擊 Deploy（部署） > Manage deployments（管理部署作業），點選右側鉛筆圖示，將 Version（版本） 選為 New version（新版本） 再點擊 Deploy。
-Verification: 部署管理畫面顯示最新建立的版本編號，且 Web app 網址與 index.html 的 SCRIPT_URL 一致。
-
-3
-重新提交表單並檢查 Drive 新檔案
-2 min
-重新整理 index.html 頁面，填寫測試姓名、日期、簽名與聯絡資訊後送出，再到指定的 Google Drive 資料夾開啟最新產生的 PDF。
-Verification: 新 PDF 檔名為 姓名_日期_Adult_Waiver.pdf，內文沒有 Student and Parent/Guardian Information，第 1 條已顯示填寫的姓名。
-
-Web app
-
-URL
-
-https://script.google.com/macros/s/AKfycbxmYGSQ-BB9wd0F9pLtaO8gglRYF9svNGS-4LE0bU761Y_Tp52-oX-BIOJiO-PSlYtl/exec
-
-
-
-html文件可以更新一下發給我嗎
-
-已將您的 Web app URL 填入並更新完成，請點擊下方檔案下載：
-
-HTML icon
-index-v2
- HTML 
-下載後可直接使用此 index-v2.html（或將檔名改為 index.html 上傳至您的網站空間），無需再手動修改網址。
-
-
-
-
-
-
-
-Gemini is AI and can make mistakes.
-
-Analyzing
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seahorse Fitness Inc. - Adult Waiver and Release</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#171717;font-family:Arial,Helvetica,sans-serif;line-height:1.5}
-.container{max-width:900px;margin:28px auto;padding:28px;background:#fff;border-radius:10px;box-shadow:0 2px 14px #00000012}
-h1{text-align:center;font-size:24px;margin:0 0 8px}h2{font-size:19px;border-bottom:1px solid #ddd;padding-bottom:7px;margin-top:28px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}input{width:100%;padding:10px;border:1px solid #bbb;border-radius:5px;font:inherit;background:#fff}
-.field{min-width:0}
-.waiver{border:1px solid #ddd;border-radius:6px;padding:18px;background:#fff;font-size:14px;white-space:normal}
-.waiver p{margin:10px 0}.signature-box{border:1px solid #bbb;border-radius:5px;background:#fff}
-canvas{display:block;width:100%;height:150px;touch-action:none}.sig-actions{display:flex;justify-content:flex-end;margin:5px 0 12px}
-button{border:0;border-radius:5px;padding:11px 18px;cursor:pointer;font-size:15px}.clear{background:#e8e8e8}.submit{background:#111;color:#fff;width:100%;font-weight:700;margin-top:22px}
-.status{margin-top:15px;padding:12px;border-radius:5px;display:none}.status.ok{display:block;background:#eef7ee;color:#185b24}.status.err{display:block;background:#fff0f0;color:#8b1717}
-.inline-input{width:220px;max-width:100%;padding:4px 8px;border:none;border-bottom:1px solid #171717;border-radius:0;display:inline-block;margin:0 4px}
-@media(max-width:650px){.container{margin:0;padding:18px;border-radius:0}.grid{grid-template-columns:1fr}h1{font-size:21px}}
-</style>
-</head>
-<body>
-<div class="container">
-<h1>SEAHORSE SWIM CLUB / MOLCHANOVS</h1>
-<p style="text-align:center;margin-top:0">WAIVER AND RELEASE OF LIABILITY (ADULT ONLY)</p>
-
-<form id="waiverForm">
-<h2>WAIVER AND RELEASE OF LIABILITY</h2>
-<div class="waiver">
-<p>This Agreement waives the liability and holds harmless Seahorse Fitness, Inc. (hereinafter referred to as "SFI") for any use of the services, facilities, swimming pool and/or programs offered by SFI.</p>
-
-<p>1. I (the applicant signing below) wish <input type="text" id="inlinePrintName" name="inlinePrintName" class="inline-input" placeholder="[print name]"> [print name] to utilize the services, facilities, swimming pool and/or programs offered by SFI.</p>
-
-<p>2. I hereby agree that the use of the services, facilities, swimming pool and/or programs is at my own risk. As a condition of my use of such services, facilities, swimming pool and/or fitness programs, I, on behalf of myself expressly agree to forever discharge, waive and release SFI, its owners, management, staff, servants, agents, employees and/or independent contractors and their heirs, successors and assigns for any and all claims, demands, injuries, damages, costs, expenses, actions, or courses of action and from all the acts of active or passive negligence on the part of SFI, its owners, management, staff, servants, agents, employees and/or independent contractors that I may have or acquire against SFI, its owners management, staff, servants, agents, employees and/ or independent contractors on account of bodily injury, mental injuries, and/or property damages from any mishap, accident, loss, damages or injuries suffered by myself or others resulting from, connected with or caused by the use of SFI's swimming pool and/ or facilities whether located on or off SFI's premises, including, but not limited to, any injury resulting from mechanical defects or failure of any equipment or devices used in such services, programs, swimming pool or facilities. I further agree to defend, indemnify and hold harmless SFI, its owners management, staff, servants, agents, employees and/ or independent contractors, their heirs, successors and assigns from any and all claims, losses or liability arising from, connected with or caused by my use of SFI's services, facilities, swimming pool and/or fitness programs, whether located on or off SFI's premises.</p>
-
-<p>3. I declare and affirm that I am (or are) in good medical and physical condition and that the use of SFI's services, facilities, swimming pool, does not pose any danger to myself or my health.</p>
-
-<p>4. I, specifically acknowledge the potential of risk and injury involved in the use of SFI's services, facilities, swimming pool and/or programs and do hereby assume said risk and authorize SFI or its representatives to obtain emergency medical treatment for me during the course of any program and agree to be responsible for the costs of said emergency treatment. It is understood and agreed that SFI or its representatives shall be required to maintain medical or hospitalization insurance coverage with respect to any program and those who participate in it.</p>
-
-<p>5. I agree that I will abide by the rules and regulations of SFI, which may be posted at the swimming pool area or issued orally and/or published in the membership handbook. These rules may be amended at the SFI's discretion. I agree that I will not engage in any behavior injurious to the enjoyment of the swimming pool by other members or guests. I understand and agree that my use of SFI may be immediately terminated if my behavior is not in accordance with the above.</p>
-
-<p>I have read and understand the foregoing, and acknowledge my consent to the terms of the Waiver and Release for myself by signing this Agreement.</p>
-</div>
-
-<h2>Applicant Signature &amp; Contact Information</h2>
-<div class="grid">
-<div class="field"><label for="applicantPrinted">Applicant's Printed Name:</label><input id="applicantPrinted" name="applicantPrinted" required></div>
-<div class="field"><label for="date">Date:</label><input id="date" name="date" type="date" required></div>
-</div>
-
-<div class="field" style="margin-top:14px">
-<label>Applicant Signature:</label>
-<div class="signature-box"><canvas id="applicantSig"></canvas></div>
-<div class="sig-actions"><button type="button" class="clear" data-clear="applicantSig">Clear</button></div>
-</div>
-
-<div class="grid">
-<div class="field"><label for="telephoneNumber">Telephone Number:</label><input id="telephoneNumber" name="telephoneNumber" type="tel"></div>
-<div class="field"><label for="cellPhoneNumber">Cell Phone Number:</label><input id="cellPhoneNumber" name="cellPhoneNumber" type="tel"></div>
-<div class="field"><label for="emergencyPerson">Emergency Contract Person:</label><input id="emergencyPerson" name="emergencyPerson"></div>
-<div class="field"><label for="emergencyPhone">Telephone:</label><input id="emergencyPhone" name="emergencyPhone" type="tel"></div>
-<div class="field"><label for="relationship">Relationship:</label><input id="relationship" name="relationship"></div>
-</div>
-
-<button class="submit" id="submitBtn" type="submit">SUBMIT WAIVER</button>
-<div id="status" class="status" role="status"></div>
-</form>
-<iframe name="submitFrame" id="submitFrame" style="display:none"></iframe>
 </div>
 
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxmYGSQ-BB9wd0F9pLtaO8gglRYF9svNGS-4LE0bU761Y_Tp52-oX-BIOJiO-PSlYtl/exec";
 
-// Auto-sync [print name] in Clause 1 with Applicant's Printed Name
+// Auto-sync PRINT NAME in Clause 1 with Applicant's Printed Name
 const inlineNameInput = document.getElementById("inlinePrintName");
 const printedNameInput = document.getElementById("applicantPrinted");
 inlineNameInput.addEventListener("input", () => { printedNameInput.value = inlineNameInput.value; });
@@ -715,15 +121,26 @@ function setupSignature(id){
 }
 const getApplicantSignature=setupSignature("applicantSig");
 
+let modalTimer = null;
+function showSuccessModal(){
+  const modal = document.getElementById("successModal");
+  modal.classList.add("show");
+  if(modalTimer) clearTimeout(modalTimer);
+  modalTimer = setTimeout(()=>{ modal.classList.remove("show"); }, 3000);
+}
+
 document.getElementById("waiverForm").addEventListener("submit",function(e){
   e.preventDefault();
   const status=document.getElementById("status");
+  status.className="status";status.textContent="";
   if(SCRIPT_URL.includes("PASTE_YOUR_WAIVER")){
     status.className="status err";status.textContent="Setup required: add your deployed Waiver Apps Script URL to index.html before submitting.";return;
   }
   const sigData = getApplicantSignature();
   if(!sigData){
-    status.className="status err";status.textContent="Please provide your signature before submitting.";return;
+    status.className="status err";status.textContent="Please provide your signature before submitting.";
+    document.getElementById("signatureSection").scrollIntoView({behavior:"smooth",block:"center"});
+    return;
   }
   const data={};
   new FormData(this).forEach((v,k)=>{data[k]=v;});
@@ -735,13 +152,10 @@ document.getElementById("waiverForm").addEventListener("submit",function(e){
   const input=document.createElement("input");input.type="hidden";input.name="payload";input.value=payload;
   postForm.appendChild(input);document.body.appendChild(postForm);
   document.getElementById("submitBtn").disabled=true;
-  status.className="status ok";
-  status.textContent="Your waiver submission request has been sent. Please wait for the office to confirm that your PDF has been received.";
   postForm.submit();
-  setTimeout(()=>{postForm.remove();document.getElementById("submitBtn").disabled=false;},5000);
+  showSuccessModal();
+  setTimeout(()=>{postForm.remove();document.getElementById("submitBtn").disabled=false;},3000);
 });
 </script>
 </body>
 </html>
-index-v2.html
-Displaying index-v2.html.
